@@ -575,6 +575,11 @@
     [class*="bg-kick-voltGreen"] {
         background-color: @accent !important;
     }
+    /* Pozn.: aktivní záložka má 2px zelené podtržení
+       (group-data-[active=true]:bg-kick-voltGreen-150!), které Kick
+       nastavuje přes cascade-layer !important / animaci — statický
+       userstyle to spolehlivě nepřebije (jen inline/JS, což tu není).
+       Necháváme být; vizuálně zanedbatelné. */
     .fill-surface-fg-brand,
     .fill-media-fg-brand,
     .fill-glass-fg-brand,
