@@ -46,36 +46,153 @@
     /* ===========================
        KICK DESIGN TOKENS (2025 redesign)
        ---------------------------------------------------------------
-       Kick přesunul svoje značkové barvy do CSS custom properties
-       (--color-brand-*, --edge-color-*, voltGreen/lime/basil/mint...).
-       Starší pravidla níže (.bg-green-500, #53fc18, kick-logo img)
-       už na nic nematchují – proto "zase leze zelená". Přebijeme
-       rovnou ty tokeny; chytne to i prvky, které přibydou.
+       Kick přesunul CELÝ barevný systém do CSS custom properties
+       (--color-*, --edge-color-*). Staré .class pravidla níž už na nic
+       nematchují, proto "zase leze zelená" i rozbité povrchy. Řešíme to
+       u zdroje – přebijeme tokeny Catppuccin paletou. Používáme @-proměnné
+       z palety, takže je to flavor-aware (Latte/Frappé/Macchiato/Mocha)
+       a akcent není hardcoded – jede podle zvoleného @accentColor.
        =========================== */
 
-    /* Značková / "positive" / identity neonová zelená -> akcent */
+    /* --- Povrchy / pozadí --- */
+    --color-surface-bg-lowest: @crust !important;
+    --color-surface-bg-default: @base !important;
+    --color-surface-bg-overlay-highest: @mantle !important;
+    --color-surface-bg-overlay: @surface0 !important;
+    --color-surface-bg-highest: @surface0 !important;
+    --color-surface-bg-sunken: fade(@crust, 40%) !important;
+
+    /* --- Text / popředí --- */
+    --color-surface-fg-default: @text !important;
+    --color-surface-fg-subtle: @subtext0 !important;
+    --color-surface-fg-decorative: fade(@overlay0, 15%) !important;
+
+    /* --- Značka (Kickova volt-green identita) -> akcent --- */
     --color-brand-bg-default: @accent !important;
+    --color-brand-fg-default: @crust !important;
     --color-surface-fg-brand: @accent !important;
+    --color-media-fg-brand: @accent !important;
+    --color-glass-fg-brand: @accent !important;
     --edge-color-brand-bg-default: @accent !important;
+    --edge-color-surface-fg-brand: @accent !important;
     --edge-color-glass-fg-brand: @accent !important;
     --edge-color-media-fg-brand: @accent !important;
-    --edge-color-surface-fg-brand: @accent !important;
-    --color-positive-bg-default: @accent !important;
-    --color-surface-feedback-fg-positive: @accent !important;
-    --edge-color-glass-fg-positive: @accent !important;
-    --edge-color-media-fg-positive: @accent !important;
-    --edge-color-positive-bg-default: @accent !important;
-    --edge-color-surface-feedback-fg-positive: @accent !important;
-    --color-identity-neon: @accent !important;
-    --color-surface-identity-fg-1: @accent !important;
-    --edge-color-identity-bg-1: @accent !important;
-    --edge-color-surface-identity-fg-1: @accent !important;
 
-    /* Tyrkysové identity / datavis tokeny -> teal */
+    --edge-color-kick-voltGreen-50: @accent !important;
+    --edge-color-kick-voltGreen-100: @accent !important;
+    --edge-color-kick-voltGreen-150: @accent !important;
+    --edge-color-kick-voltGreen-200: @accent !important;
+    --edge-color-kick-voltGreen-250: @accent !important;
+    --edge-color-kick-voltGreen-300: @accent !important;
+    --edge-color-kick-voltGreen-350: @accent !important;
+    --edge-color-kick-voltGreen-400: @accent !important;
+    --edge-color-kick-voltGreen-450: @accent !important;
+    --edge-color-kick-voltGreen-500: @accent !important;
+    --edge-color-kick-voltGreen-550: @accent !important;
+    --edge-color-kick-voltGreen-600: @accent !important;
+    --edge-color-kick-voltGreen-650: @accent !important;
+    --edge-color-kick-voltGreen-700: @accent !important;
+    --edge-color-kick-voltGreen-750: @accent !important;
+    --edge-color-kick-voltGreen-800: @accent !important;
+    --edge-color-kick-voltGreen-850: @accent !important;
+    --edge-color-kick-voltGreen-900: @accent !important;
+    --edge-color-kick-voltGreen-950: @accent !important;
+    --edge-color-kick-voltGreen-1000: @accent !important;
+
+    /* --- Pozitivní / success -> Catppuccin green --- */
+    --color-positive-bg-default: @green !important;
+    --color-positive-fg-default: @crust !important;
+    --color-surface-feedback-fg-positive: @green !important;
+    --edge-color-positive-bg-default: @green !important;
+    --edge-color-surface-feedback-fg-positive: @green !important;
+    --edge-color-glass-fg-positive: @green !important;
+    --edge-color-media-fg-positive: @green !important;
+    --edge-color-lime-50: @green !important;
+    --edge-color-lime-100: @green !important;
+    --edge-color-lime-150: @green !important;
+    --edge-color-lime-200: @green !important;
+    --edge-color-lime-250: @green !important;
+    --edge-color-lime-300: @green !important;
+    --edge-color-lime-350: @green !important;
+    --edge-color-lime-400: @green !important;
+    --edge-color-lime-450: @green !important;
+    --edge-color-lime-500: @green !important;
+    --edge-color-lime-550: @green !important;
+    --edge-color-lime-600: @green !important;
+    --edge-color-lime-650: @green !important;
+    --edge-color-lime-700: @green !important;
+    --edge-color-lime-750: @green !important;
+    --edge-color-lime-800: @green !important;
+    --edge-color-lime-850: @green !important;
+    --edge-color-lime-900: @green !important;
+    --edge-color-lime-950: @green !important;
+    --edge-color-lime-1000: @green !important;
+    --edge-color-basil-50: @green !important;
+    --edge-color-basil-100: @green !important;
+    --edge-color-basil-150: @green !important;
+    --edge-color-basil-200: @green !important;
+    --edge-color-basil-250: @green !important;
+    --edge-color-basil-300: @green !important;
+    --edge-color-basil-350: @green !important;
+    --edge-color-basil-400: @green !important;
+    --edge-color-basil-450: @green !important;
+    --edge-color-basil-500: @green !important;
+    --edge-color-basil-550: @green !important;
+    --edge-color-basil-600: @green !important;
+    --edge-color-basil-650: @green !important;
+    --edge-color-basil-700: @green !important;
+    --edge-color-basil-750: @green !important;
+    --edge-color-basil-800: @green !important;
+    --edge-color-basil-850: @green !important;
+    --edge-color-basil-900: @green !important;
+    --edge-color-basil-950: @green !important;
+    --edge-color-basil-1000: @green !important;
+
+    /* --- Kritické / chyba -> red --- */
+    --color-critical-bg-default: @red !important;
+    --color-surface-feedback-fg-critical: @red !important;
+
+    /* --- Varování / caution -> yellow / peach --- */
+    --color-caution-bg-default: @yellow !important;
+    --color-caution-fg-default: @crust !important;
+    --color-surface-feedback-fg-caution: @peach !important;
+
+    /* --- Identita / per-user barvy -> paleta podle odstínu --- */
+    --color-identity-neon: @green !important;
+    --color-identity-sunshine: @yellow !important;
+    --color-identity-cyan: @sky !important;
+    --color-identity-rose: @pink !important;
+    --color-surface-identity-fg-1: @green !important;
     --color-surface-identity-fg-3: @teal !important;
+    --color-surface-identity-fg-7: @lavender !important;
+    --color-surface-identity-fg-11: @pink !important;
+    --edge-color-identity-bg-1: @green !important;
     --edge-color-identity-bg-3: @teal !important;
+    --edge-color-surface-identity-fg-1: @green !important;
     --edge-color-surface-identity-fg-3: @teal !important;
     --edge-color-surface-datavis-fg-category-2: @teal !important;
+
+    /* --- Tyrkysové / mint -> teal --- */
+    --edge-color-mint-50: @teal !important;
+    --edge-color-mint-100: @teal !important;
+    --edge-color-mint-150: @teal !important;
+    --edge-color-mint-200: @teal !important;
+    --edge-color-mint-250: @teal !important;
+    --edge-color-mint-300: @teal !important;
+    --edge-color-mint-350: @teal !important;
+    --edge-color-mint-400: @teal !important;
+    --edge-color-mint-450: @teal !important;
+    --edge-color-mint-500: @teal !important;
+    --edge-color-mint-550: @teal !important;
+    --edge-color-mint-600: @teal !important;
+    --edge-color-mint-650: @teal !important;
+    --edge-color-mint-700: @teal !important;
+    --edge-color-mint-750: @teal !important;
+    --edge-color-mint-800: @teal !important;
+    --edge-color-mint-850: @teal !important;
+    --edge-color-mint-900: @teal !important;
+    --edge-color-mint-950: @teal !important;
+    --edge-color-mint-1000: @teal !important;
 
     /* ===========================
        SURFACE / BACKGROUND COLORS
@@ -438,6 +555,43 @@
     svg [fill="#53FC18"],
     svg [fill="#53fc18"] {
         fill: @accent !important;
+    }
+
+    /* ===========================
+       ZAPEČENÉ #53fc18 UTILITY (ne přes proměnnou)
+       Některé Kick Tailwind utility mají volt-green hex natvrdo v hodnotě,
+       takže override proměnné je nechytne – musíme cílit přímo třídu.
+       =========================== */
+    .text-surface-fg-brand,
+    .text-media-fg-brand,
+    .text-glass-fg-brand,
+    [class*="text-kick-voltGreen"] {
+        color: @accent !important;
+    }
+    .bg-surface-fg-brand,
+    .bg-media-fg-brand,
+    .bg-glass-fg-brand,
+    .bg-brand-bg-default,
+    [class*="bg-kick-voltGreen"] {
+        background-color: @accent !important;
+    }
+    .fill-surface-fg-brand,
+    .fill-media-fg-brand,
+    .fill-glass-fg-brand,
+    [class*="fill-kick-voltGreen"] {
+        fill: @accent !important;
+    }
+    .border-surface-fg-brand,
+    .border-media-fg-brand,
+    .border-brand-bg-default,
+    [class*="border-kick-voltGreen"] {
+        border-color: @accent !important;
+    }
+    /* Loading spinner (border-current dědí z neon textu) */
+    .animate-spin[class*="border-current"] {
+        border-top-color: @accent !important;
+        border-bottom-color: @accent !important;
+        border-left-color: @accent !important;
     }
 
     /* ===========================
