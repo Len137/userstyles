@@ -602,6 +602,40 @@
         border-left-color: @accent !important;
     }
 
+    /* Zelený textový kurzor (caret) v inputech/contenteditable → accent.
+       Kick nastavuje caret-color na volt-green literálně; potvrzeno naživo. */
+    input,
+    textarea,
+    [contenteditable],
+    [class*="caret-kick-voltGreen"] {
+        caret-color: @accent !important;
+    }
+
+    /* Zelené gradienty (from/via/to volt-green/lime/basil/mint/brand).
+       Gradient utility nastavují per-element --tw-gradient-*, takže :root
+       override tokenů je nechytí – cílíme třídy. Pojistka pro prvky jako
+       subscribe tlačítka / live badge na stránkách mimo aktuální view. */
+    [class*="from-kick-voltGreen"],
+    .from-surface-fg-brand,
+    .from-brand-bg-default {
+        --tw-gradient-from: @accent !important;
+    }
+    [class*="via-kick-voltGreen"],
+    .via-surface-fg-brand {
+        --tw-gradient-via: @accent !important;
+    }
+    [class*="to-kick-voltGreen"],
+    .to-surface-fg-brand {
+        --tw-gradient-to: @accent !important;
+    }
+    [class*="from-lime"],
+    [class*="from-basil"] {
+        --tw-gradient-from: @green !important;
+    }
+    [class*="from-mint"] {
+        --tw-gradient-from: @teal !important;
+    }
+
     /* ===========================
        SURFACE / NEUTRAL / GLASS UTILITY (nové názvy tříd 2025)
        Kick je peče jako literální hex, takže override proměnné nestačí.
