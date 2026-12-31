@@ -595,6 +595,58 @@
     }
 
     /* ===========================
+       SURFACE / NEUTRAL / GLASS UTILITY (nové názvy tříd 2025)
+       Kick je peče jako literální hex, takže override proměnné nestačí.
+       Mapujeme na paletu přes @-proměnné => flavor-aware: ve světlých
+       flavorech (Latte) je text tmavý, v tmavých světlý — bez toho byl
+       v Latte text neviditelný (bílá na světlé).
+       =========================== */
+
+    /* Výchozí (děděná) barva textu — opraví neviditelný text v Latte */
+    body {
+        color: @text !important;
+    }
+
+    /* Text */
+    .text-surface-fg-default,
+    [class*="text-glass-fg-default"],
+    .text-media-fg-default,
+    .text-neutral-fg-default {
+        color: @text !important;
+    }
+    .text-surface-fg-subtle {
+        color: @subtext0 !important;
+    }
+
+    /* Pozadí */
+    .bg-surface-bg-lowest,
+    [class*="bg-surface-bg-lowest"] {
+        background-color: @crust !important;
+    }
+    .bg-surface-bg-default,
+    .bg-media-bg-default {
+        background-color: @base !important;
+    }
+    .bg-neutral-bg-default {
+        background-color: @mantle !important;
+    }
+    .bg-surface-bg-highest,
+    .bg-surface-bg-overlay,
+    .bg-surface-bg-overlay-highest,
+    .bg-glass-bg-default {
+        background-color: @surface0 !important;
+    }
+    .bg-surface-fg-nontext {
+        background-color: @overlay0 !important;
+    }
+    .bg-surface-fg-decorative {
+        background-color: fade(@overlay0, 15%) !important;
+    }
+    .border-surface-fg-decorative {
+        border-color: fade(@overlay0, 15%) !important;
+    }
+
+    /* ===========================
        KICK ELEMENTS COLOR FIX
        =========================== */
 
