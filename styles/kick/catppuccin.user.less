@@ -66,6 +66,14 @@
     --color-surface-fg-default: @text !important;
     --color-surface-fg-subtle: @subtext0 !important;
     --color-surface-fg-decorative: fade(@overlay0, 15%) !important;
+    --color-surface-fg-nontext: fade(@overlay0, 40%) !important;
+
+    /* --- Neutral (Kickovy šedé: bg #3a3d43, text #fff/#b6bbc2) -> paleta.
+       Token-level override chytí všechny utility, ne jen třídní nety. --- */
+    --color-neutral-bg-default: @surface1 !important;
+    --color-neutral-fg-default: @text !important;
+    --color-neutral-fg-subtle: @subtext0 !important;
+    --edge-color-neutral-bg-default: @surface1 !important;
 
     /* --- Značka (Kickova volt-green identita) -> akcent --- */
     --color-brand-bg-default: @accent !important;
@@ -150,6 +158,7 @@
 
     /* --- Kritické / chyba -> red --- */
     --color-critical-bg-default: @red !important;
+    --color-critical-fg-default: @crust !important;
     --color-surface-feedback-fg-critical: @red !important;
 
     /* --- Varování / caution -> yellow / peach --- */
@@ -164,8 +173,10 @@
     --color-identity-rose: @pink !important;
     --color-surface-identity-fg-1: @green !important;
     --color-surface-identity-fg-3: @teal !important;
+    --color-surface-identity-fg-5: @teal !important;
     --color-surface-identity-fg-7: @lavender !important;
     --color-surface-identity-fg-11: @pink !important;
+    --color-surface-identity-fg-15: @peach !important;
     --edge-color-identity-bg-1: @green !important;
     --edge-color-identity-bg-3: @teal !important;
     --edge-color-surface-identity-fg-1: @green !important;
