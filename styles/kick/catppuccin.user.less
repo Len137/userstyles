@@ -44,6 +44,40 @@
     }
 
     /* ===========================
+       KICK DESIGN TOKENS (2025 redesign)
+       ---------------------------------------------------------------
+       Kick přesunul svoje značkové barvy do CSS custom properties
+       (--color-brand-*, --edge-color-*, voltGreen/lime/basil/mint...).
+       Starší pravidla níže (.bg-green-500, #53fc18, kick-logo img)
+       už na nic nematchují – proto "zase leze zelená". Přebijeme
+       rovnou ty tokeny; chytne to i prvky, které přibydou.
+       =========================== */
+
+    /* Značková / "positive" / identity neonová zelená -> akcent */
+    --color-brand-bg-default: @accent !important;
+    --color-surface-fg-brand: @accent !important;
+    --edge-color-brand-bg-default: @accent !important;
+    --edge-color-glass-fg-brand: @accent !important;
+    --edge-color-media-fg-brand: @accent !important;
+    --edge-color-surface-fg-brand: @accent !important;
+    --color-positive-bg-default: @accent !important;
+    --color-surface-feedback-fg-positive: @accent !important;
+    --edge-color-glass-fg-positive: @accent !important;
+    --edge-color-media-fg-positive: @accent !important;
+    --edge-color-positive-bg-default: @accent !important;
+    --edge-color-surface-feedback-fg-positive: @accent !important;
+    --color-identity-neon: @accent !important;
+    --color-surface-identity-fg-1: @accent !important;
+    --edge-color-identity-bg-1: @accent !important;
+    --edge-color-surface-identity-fg-1: @accent !important;
+
+    /* Tyrkysové identity / datavis tokeny -> teal */
+    --color-surface-identity-fg-3: @teal !important;
+    --edge-color-identity-bg-3: @teal !important;
+    --edge-color-surface-identity-fg-3: @teal !important;
+    --edge-color-surface-datavis-fg-category-2: @teal !important;
+
+    /* ===========================
        SURFACE / BACKGROUND COLORS
        =========================== */
 
@@ -383,7 +417,7 @@
         /* Totálně skryjeme původní zelený obrázek */
         object-position: -9999px -9999px !important;
         background-color: @accent !important;
-        
+
         /* Použijeme tvar loga jako masku na pozadí */
         -webkit-mask: url("/img/kick-logo.svg") no-repeat center !important;
         mask: url("/img/kick-logo.svg") no-repeat center !important;
@@ -394,6 +428,16 @@
         width: 97px !important;
         height: 26px !important;
         display: inline-block !important;
+    }
+
+    /* NOVÉ LOGO: Kick ho teď vykresluje jako inline <svg> s natvrdo
+       zadaným fill="#53FC18" (žádná třída ani proměnná). */
+    .group\/logo svg path,
+    svg path[fill="#53FC18"],
+    svg path[fill="#53fc18"],
+    svg [fill="#53FC18"],
+    svg [fill="#53fc18"] {
+        fill: @accent !important;
     }
 
     /* ===========================
